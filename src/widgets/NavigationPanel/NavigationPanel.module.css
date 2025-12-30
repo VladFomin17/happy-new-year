@@ -1,0 +1,67 @@
+.panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: clamp(56px, 8vh, 72px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background: rgba(15, 15, 20, 0.55);
+    backdrop-filter: blur(36px) saturate(160%);
+    -webkit-backdrop-filter: blur(36px) saturate(160%);
+
+    border-radius: clamp(4px, 1vw, 5px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+
+    z-index: 100;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+            120deg,
+            rgba(255, 255, 255, 0.08),
+            rgba(255, 255, 255, 0.02) 40%,
+            rgba(255, 255, 255, 0.05)
+    );
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.panelItem {
+    font-size: clamp(24px, 8vw, 40px);
+    position: relative;
+    z-index: 1;
+
+    color: white;
+
+    opacity: 0.6;
+    transition: all 0.25s ease;
+}
+
+.panelItem:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.panelItemActive::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -1.5vh;
+    transform: translateX(-50%);
+
+    width: clamp(16px, 5vw, 24px);
+    height: clamp(2px, 0.7vh, 4px);
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.8);
+    filter: blur(0.5vh);
+}
